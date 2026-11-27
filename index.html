@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindANewSister.com | Find a new sister, in your area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F7F5F6;
+    --ink: #17131A;
+    --muted: #6E6871;
+    --line: #ECE8EB;
+    --rose: #D6336C;
+    --blush: #FCEAF0;
+    --on-ink: #FFFFFF;
+    --shadow: 0 18px 40px -18px rgba(23, 19, 26, .28);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121014;
+      --surface: #1D1A20;
+      --ink: #F4F1F3;
+      --muted: #A39CA6;
+      --line: #2D2930;
+      --rose: #FF6B9B;
+      --blush: #3A1E2A;
+      --on-ink: #121014;
+      --shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px clamp(20px, 4vw, 48px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem;
+    color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo svg { color: var(--rose); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 680px) { .nav-links a { display: none; } }
+
+  .btn {
+    font: inherit; font-weight: 600;
+    background: var(--ink); color: var(--on-ink);
+    border: 0; border-radius: 999px;
+    padding: 12px 24px; cursor: pointer;
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: var(--rose); transform: translateY(-1px); }
+  .btn.small { padding: 9px 18px; font-size: .88rem; }
+  .btn.big { padding: 16px 34px; font-size: 1rem; }
+  .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.outline:hover { border-color: var(--ink); background: transparent; }
+
+  /* Hero */
+  .hero {
+    max-width: 1140px; margin: 0 auto;
+    text-align: center;
+    padding: 120px clamp(20px, 4vw, 48px) 130px;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 8vw, 6rem);
+    line-height: .95; letter-spacing: -0.01em; margin: 0 0 18px;
+  }
+  .hero .area { font-family: "DM Serif Display", Georgia, serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--rose); margin: 0 0 22px; }
+  .hero p { color: var(--muted); max-width: 40ch; margin: 0 auto 34px; font-size: 1.05rem; }
+  .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .stat { font-size: .85rem; color: var(--muted); }
+  .stat b { color: var(--ink); font-weight: 600; }
+
+  .stack { position: relative; height: 470px; }
+  .card {
+    position: absolute; width: 260px; left: 50%; top: 50%;
+    background: var(--bg); border-radius: 22px; padding: 10px 10px 16px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+  }
+  .card .pic { width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; object-fit: cover; display: block; background: var(--surface); }
+  .card .pic-slot { width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; background: var(--surface); display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
+  .card .who { padding: 12px 6px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .card .who b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 1.25rem; }
+  .card .who span { font-size: .8rem; color: var(--muted); }
+  .card.c1 { transform: translate(-95%, -50%) rotate(-9deg); }
+  .card.c2 { transform: translate(-5%, -48%) rotate(8deg); }
+  .card.c3 { transform: translate(-50%, -52%) rotate(-1deg); z-index: 2; }
+  .like {
+    position: absolute; z-index: 3; right: 6%; bottom: 6%;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--rose); color: #fff; display: grid; place-items: center;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 60px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .stack { height: 400px; }
+    .card { width: 210px; }
+  }
+
+  /* Sections */
+  section.block { padding: 100px clamp(20px, 4vw, 48px); max-width: 1140px; margin: 0 auto; }
+  .block-head { text-align: center; margin-bottom: 50px; }
+  .block-head h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0 0 10px; }
+  .block-head p { color: var(--muted); margin: 0; }
+  .tint { background: var(--surface); }
+
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+  .review { background: var(--bg); border-radius: 20px; padding: 12px 12px 24px; border: 1px solid var(--line); }
+  .review-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 14px; background: var(--surface); }
+  .photo-slot {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 14px;
+    background: var(--surface); border: 1px dashed var(--line);
+    display: grid; place-items: center; color: var(--muted); font-size: .82rem; text-align: center;
+  }
+  .photo-slot svg { display: block; margin: 0 auto 6px; }
+  .review-body { padding: 18px 8px 0; }
+  .stars { color: var(--rose); font-size: .85rem; letter-spacing: 2px; }
+  .review blockquote { font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem; line-height: 1.35; margin: 10px 0 16px; }
+  .review .name { font-weight: 600; font-size: .9rem; }
+  .review .where { color: var(--muted); font-size: .82rem; }
+
+  .faq { max-width: 700px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary {
+    font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem;
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; font-family: "Inter", sans-serif; font-size: 1.1rem; color: var(--rose);
+    width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-items: center; transition: transform .2s;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 12px 0 0; max-width: 60ch; }
+
+  .about { max-width: 760px; margin: 0 auto; text-align: center; }
+  .about .big-quote { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 28px; }
+  .about p { color: var(--muted); max-width: 56ch; margin: 0 auto 14px; }
+
+  .cta-band { text-align: center; padding: 90px 24px; background: var(--ink); color: var(--on-ink); }
+  .cta-band h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 26px; line-height: 1.05; }
+  .cta-band .btn { background: var(--on-ink); color: var(--ink); }
+  .cta-band .btn:hover { background: var(--rose); color: #fff; }
+
+  footer { text-align: center; padding: 34px 24px 46px; color: var(--muted); font-size: .8rem; }
+
+  /* App screens */
+  .screen { display: none; min-height: calc(100vh - 66px); }
+  .screen.active { display: block; }
+  .app { padding: 60px 20px 80px; background: var(--surface); }
+  .panel {
+    max-width: 500px; margin: 0 auto; background: var(--bg);
+    border-radius: 26px; padding: 40px 34px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .panel h2 { font-size: 2.3rem; line-height: 1.05; margin: 0 0 8px; text-align: center; }
+  .panel .sub { text-align: center; color: var(--muted); margin: 0 0 30px; }
+  .step { text-align: center; font-size: .8rem; color: var(--rose); font-weight: 600; margin-bottom: 10px; }
+  label { display: block; font-weight: 600; font-size: .88rem; margin: 20px 0 7px; }
+  input[type=text], input[type=number], textarea {
+    width: 100%; font: inherit; color: var(--ink);
+    background: var(--surface); border: 1px solid transparent;
+    border-radius: 12px; padding: 13px 15px; transition: border-color .15s, background .15s;
+  }
+  input:focus, textarea:focus { border-color: var(--rose); background: var(--bg); outline: none; }
+  textarea { min-height: 96px; resize: vertical; }
+  .photo-pick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .photo-circle {
+    width: 112px; height: 112px; border-radius: 50%;
+    border: 1.5px dashed var(--rose); background: var(--blush);
+    display: grid; place-items: center; overflow: hidden; cursor: pointer; color: var(--rose);
+  }
+  .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .photo-pick .hint { font-size: .85rem; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { margin: 0; font-weight: 500; font-size: .9rem; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips span {
+    display: inline-block; padding: 8px 15px; border-radius: 999px;
+    border: 1px solid var(--line); transition: all .15s;
+  }
+  .chips input:checked + span { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .chips input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 2px; }
+  .error { color: var(--rose); font-size: .9rem; min-height: 1.5em; margin-top: 16px; text-align: center; font-weight: 500; }
+  .actions { margin-top: 22px; text-align: center; }
+
+  .loading { text-align: center; padding: 18vh 20px 0; }
+  .pulse {
+    width: 84px; height: 84px; margin: 0 auto; border-radius: 50%;
+    background: var(--blush); color: var(--rose); display: grid; place-items: center; position: relative;
+  }
+  .pulse::before, .pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--rose);
+    animation: ring 1.8s ease-out infinite; opacity: 0;
+  }
+  .pulse::after { animation-delay: .9s; }
+  @keyframes ring { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.2); opacity: 0; } }
+  .bar { width: min(320px, 80vw); height: 3px; margin: 44px auto 18px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: var(--rose); transition: width .4s; }
+  .loading-msg { font-family: "DM Serif Display", Georgia, serif; font-size: 1.4rem; min-height: 1.6em; }
+
+  .center { text-align: center; }
+  .profile-pic {
+    width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+    margin: 0 auto 20px; display: grid; place-items: center;
+    background: var(--blush); color: var(--rose); border: 4px solid var(--bg); box-shadow: var(--shadow);
+  }
+
+  .reveal-wrap { padding: 50px 20px 80px; text-align: center; background: var(--surface); }
+  .reveal-wrap .match-title { font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1; margin: 0 0 6px; }
+  .reveal-wrap .match-sub { color: var(--muted); margin: 0 0 30px; }
+  .match-card {
+    max-width: 380px; margin: 0 auto; background: var(--bg); text-align: left;
+    border-radius: 26px; padding: 12px 12px 26px; border: 1px solid var(--line); box-shadow: var(--shadow);
+    animation: rise .6s cubic-bezier(.2, .9, .3, 1.2);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+  .match-card .photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 18px; background: var(--surface); }
+  .photo-missing { width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; display: grid; place-items: center; padding: 30px; background: var(--surface); border: 1px dashed var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+  .match-card .info { padding: 18px 10px 0; }
+  .match-card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .match-card h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 1.7rem; margin: 0; }
+  .pill { background: var(--blush); color: var(--rose); font-weight: 600; font-size: .78rem; padding: 4px 11px; border-radius: 99px; white-space: nowrap; }
+  .match-card p { margin: 10px 0 0; }
+  .match-card .muted { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .reveal-wrap .actions { margin-top: 26px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5h2c.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+</svg>
+
+<nav>
+  <button class="logo" onclick="goHome()"><svg width="18" height="18"><use href="#heart"/></svg>FindANewSister</button>
+  <div class="nav-links">
+    <a href="#reviews" onclick="goHome()">Reviews</a>
+    <a href="#faq" onclick="goHome()">FAQ</a>
+    <a href="#about" onclick="goHome()">About</a>
+    <button class="btn small" onclick="startSignup()">Sign up</button>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div id="home" class="screen active">
+  <header class="hero">
+    <div>
+      <h1 class="serif">Find a new sister</h1>
+      <div class="area">in your area.</div>
+      <p>Tired of the one you've got? Thousands of upgraded sisters are waiting near you. No returns on the old one, sadly.</p>
+      <div class="hero-cta">
+        <button class="btn big" onclick="startSignup()">Get started</button>
+        <span class="stat"><b>4,382</b> people upgraded this week</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tint">
+    <section class="block" id="reviews">
+      <div class="block-head">
+        <h2 class="serif">Real sisters. Real upgrades.</h2>
+        <p>Here's what our members have to say.</p>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <img class="review-photo" src="review1.jpg" alt="Jessica R." onerror="slot(this)">
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <blockquote>"My new sister actually returns the clothes she borrows. I didn't know that was possible."</blockquote>
+            <div class="name">Jessica R.</div><div class="where">Upgraded in 2 days</div>
+          </div>
+        </div>
+        <div class="review">
+          <img class="review-photo" src="review2.jpg" alt="Priya K." onerror="slot(this)">
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <blockquote>"She lets me pick the music in the car and doesn't snitch to Mom. Life-changing."</blockquote>
+            <div class="name">Priya K.</div><div class="where">Upgraded in 1 week</div>
+          </div>
+        </div>
+        <div class="review">
+          <img class="review-photo" src="review3.jpg" alt="Megan T." onerror="slot(this)">
+          <div class="review-body">
+            <div class="stars">★★★★☆</div>
+            <blockquote>"One star off because my old sister found out I signed up. Very awkward Thanksgiving."</blockquote>
+            <div class="name">Megan T.</div><div class="where">Still searching</div>
+          </div>
+        </div>
+        <div class="review">
+          <img class="review-photo" src="review4.jpg" alt="Ashley and Brooke" onerror="slot(this)">
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <blockquote>"We met on FindANewSister and now we share fries without counting them."</blockquote>
+            <div class="name">Ashley &amp; Brooke</div><div class="where">Matched</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="faq">
+    <div class="block-head"><h2 class="serif">Questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>Is this legal?</summary><p>Our lawyers stopped answering our calls, so we're going to say yes.</p></details>
+      <details><summary>What happens to my old sister?</summary><p>She stays exactly where she is. We don't do trade-ins. Nobody wants her.</p></details>
+      <details><summary>Will my current sister find out?</summary><p>Only if she checks your search history. (She will.)</p></details>
+      <details><summary>How much does it cost?</summary><p>It's free. Your current sister has already cost you enough.</p></details>
+      <details><summary>Can I have more than one new sister?</summary><p>Our premium plan is coming soon. For now, one upgrade per member.</p></details>
+      <details><summary>What if I miss my old sister?</summary><p>Consult a doctor immediately.</p></details>
+    </div>
+  </section>
+
+  <div class="tint">
+    <section class="block" id="about">
+      <div class="about">
+        <p class="big-quote">Everyone deserves a sister who shares snacks, laughs at their jokes, and texts back in under four business days.</p>
+        <p>FindANewSister.com was founded by someone who got tired of having her hoodies stolen, her jokes ignored, and her side of the bathroom counter invaded.</p>
+        <p>We use a highly advanced matching algorithm (vibes) to connect you with sisters in your area.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="cta-band">
+    <h2 class="serif">She's out there.</h2>
+    <button class="btn big" onclick="startSignup()">Get started</button>
+  </div>
+
+  <footer>© 2026 FindANewSister.com. All sisters final sale. No refunds.</footer>
+</div>
+
+<!-- SIGN UP -->
+<div id="signup" class="screen app">
+  <div class="panel">
+    <h2 class="serif">Create your account</h2>
+    <p class="sub">Your new sister is just a few questions away.</p>
+
+    <div class="photo-pick">
+      <label for="photo" class="photo-circle" id="photoCircle" style="margin:0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </label>
+      <input type="file" id="photo" accept="image/*">
+      <span class="hint">Add a profile photo</span>
+    </div>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="First name">
+
+    <label for="age">Age</label>
+    <input type="number" id="age" min="1" max="120" placeholder="Age">
+
+    <label for="loc">Location</label>
+    <input type="text" id="loc" placeholder="City or town">
+
+    <label for="why">Why do you want a new sister?</label>
+    <textarea id="why" placeholder="Be honest. She'll never see this."></textarea>
+
+    <label>What qualities do you want in a new sister?</label>
+    <div class="chips">
+      <label><input type="checkbox"><span>Doesn't steal my clothes</span></label>
+      <label><input type="checkbox"><span>Laughs at my jokes</span></label>
+      <label><input type="checkbox"><span>Shares her fries</span></label>
+      <label><input type="checkbox"><span>Doesn't snitch to Mom</span></label>
+      <label><input type="checkbox"><span>Lets me pick the music</span></label>
+      <label><input type="checkbox"><span>Texts back</span></label>
+    </div>
+    <label for="other">Anything else?</label>
+    <input type="text" id="other" placeholder="Other qualities">
+
+    <div class="error" id="err"></div>
+    <div class="actions"><button class="btn big" style="width:100%" onclick="createAccount()">Create account</button></div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="screen">
+  <div class="loading">
+    <div class="pulse"><svg width="34" height="34"><use href="#heart"/></svg></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="loading-msg" id="loadMsg" aria-live="polite">Creating your account…</div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success" class="screen app">
+  <div class="panel center">
+    <div id="profileSlot"></div>
+    <h2 class="serif">You're in.</h2>
+    <p class="sub" id="welcome">Your account has been created.</p>
+    <button class="btn big" onclick="findSister()">Find a new sister now</button>
+  </div>
+</div>
+
+<!-- SEARCHING -->
+<div id="searching" class="screen">
+  <div class="loading">
+    <div class="pulse"><svg width="34" height="34"><use href="#heart"/></svg></div>
+    <div class="bar"><div id="barFill2"></div></div>
+    <div class="loading-msg" id="loadMsg2" aria-live="polite">Searching your area…</div>
+  </div>
+</div>
+
+<!-- REVEAL -->
+<div id="reveal" class="screen">
+  <div class="reveal-wrap">
+    <h2 class="serif match-title">It's a match.</h2>
+    <p class="match-sub">We found 1 sister in your area.</p>
+    <div class="match-card">
+      <img class="photo" src="angry.jpg" alt="Your one and only match" onerror="this.outerHTML='<div class=photo-missing>Put a photo named angry.jpg in the same folder as this file and it will show up here.</div>'">
+      <div class="info">
+        <div class="row"><h3>Your sister</h3><span class="pill">0.0 miles away</span></div>
+        <p id="revealText">It's your current sister. She's the only one in your area.</p>
+        <p class="muted">She is not accepting exchanges at this time.</p>
+      </div>
+    </div>
+    <div class="actions"><button class="btn outline" onclick="searchAgain()">Search again</button></div>
+  </div>
+</div>
+
+<script>
+  let photoURL = null;
+  let tries = 0;
+  const imgIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+
+  function slot(img) {
+    const d = document.createElement('div');
+    d.className = 'photo-slot';
+    d.innerHTML = '<div>' + imgIcon + 'Photo</div>';
+    img.replaceWith(d);
+  }
+  function cardSlot(img) {
+    const d = document.createElement('div');
+    d.className = 'pic-slot';
+    d.innerHTML = '<div style="text-align:center">' + imgIcon + 'Photo</div>';
+    img.replaceWith(d);
+  }
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  function goHome() { if (!document.getElementById('home').classList.contains('active')) show('home'); }
+  function startSignup() { show('signup'); }
+
+  document.getElementById('photo').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoURL = reader.result;
+      document.getElementById('photoCircle').innerHTML = '<img src="' + photoURL + '" alt="Your profile photo">';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function runLoader(barId, msgId, messages, done) {
+    const bar = document.getElementById(barId);
+    const msg = document.getElementById(msgId);
+    bar.style.width = '0';
+    let i = 0;
+    const step = () => {
+      msg.textContent = messages[i];
+      bar.style.width = ((i + 1) / messages.length * 100) + '%';
+      i++;
+      setTimeout(i < messages.length ? step : done, 1300);
+    };
+    step();
+  }
+
+  function createAccount() {
+    const name = document.getElementById('name').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const loc = document.getElementById('loc').value.trim();
+    const err = document.getElementById('err');
+    if (!name || !age || !loc) { err.textContent = 'Add your name, age, and location to continue.'; return; }
+    err.textContent = '';
+
+    show('loading');
+    runLoader('barFill', 'loadMsg', [
+      'Creating your account…',
+      'Verifying you deserve better…',
+      'Deleting old sister from your contacts…',
+      'Almost done…'
+    ], () => {
+      document.getElementById('profileSlot').innerHTML = photoURL
+        ? '<img class="profile-pic" src="' + photoURL + '" alt="">'
+        : '<div class="profile-pic"><svg width="34" height="34"><use href="#heart"/></svg></div>';
+      document.getElementById('welcome').textContent =
+        'Welcome, ' + name + '. Your perfect sister is somewhere in ' + loc + '.';
+      show('success');
+    });
+  }
+
+  function findSister() {
+    tries = 0;
+    document.getElementById('revealText').textContent = lines[0];
+    show('searching');
+    runLoader('barFill2', 'loadMsg2', [
+      'Scanning 4,000 sisters near you…',
+      'Filtering out hoodie thieves…',
+      'Checking who actually texts back…',
+      'Calculating compatibility…',
+      'Match found.'
+    ], () => show('reveal'));
+  }
+
+  const lines = [
+    "It's your current sister. She's the only one in your area.",
+    "Still her. We checked twice.",
+    "We expanded the search to the whole planet. Still her.",
+    "Our algorithm has given up. You're stuck with her. Forever."
+  ];
+  function searchAgain() {
+    tries = Math.min(tries + 1, lines.length - 1);
+    show('searching');
+    runLoader('barFill2', 'loadMsg2', ['Searching harder…', 'Widening the search radius…', 'Match found.'], () => {
+      document.getElementById('revealText').textContent = lines[tries];
+      show('reveal');
+    });
+  }
+</script>
+</body>
+</html>
