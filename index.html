@@ -1326,6 +1326,16 @@
         margin-top: 10px;
       }
     }
+        /* Mobile fixes */
+    body { overflow-x: clip; }
+    .hero h1 { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 9.5vw; }
+      .hero { padding-left: 16px; padding-right: 16px; }
+    }
+    @media (max-width: 400px) {
+      .logo { font-size: 1.25rem; }
+    }
   </style>
 </head>
 
